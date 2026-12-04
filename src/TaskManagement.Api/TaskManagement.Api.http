@@ -1,6 +1,7 @@
-@TaskManagement.Api_HostAddress = http://localhost:5189
+@TaskManagement.Api_HostAddress = https://localhost:7296
 
-GET {{TaskManagement.Api_HostAddress}}/weatherforecast/
+### Get OpenAPI documentation
+GET {{TaskManagement.Api_HostAddress}}/openapi/v1.json
 Accept: application/json
 
 ###
