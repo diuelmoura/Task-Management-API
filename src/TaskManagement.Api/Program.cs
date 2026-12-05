@@ -1,3 +1,4 @@
+using TaskManagement.Api.Services;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using TaskManagement.Api.Data;
@@ -22,6 +23,9 @@ var sqliteConnection = new SqliteConnectionStringBuilder(connectionString);
 sqliteConnection.DataSource = Path.Combine(
     builder.Environment.ContentRootPath,
     sqliteConnection.DataSource);
+
+// Register the task service.
+builder.Services.AddScoped<ITaskService, TaskService>();
 
 // Register the database context with SQLite.
 builder.Services.AddDbContext<AppDbContext>(options =>
