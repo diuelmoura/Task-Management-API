@@ -480,3 +480,10 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# SQLite database and auxiliary files
+/src/TaskManagement.Api/tasks.db
+/src/TaskManagement.Api/tasks.db-wal
+/src/TaskManagement.Api/tasks.db-shm
+/src/TaskManagement.Api/tasks.db-journal
+
