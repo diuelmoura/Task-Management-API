@@ -83,6 +83,34 @@ public class TasksController : ControllerBase
         return Ok(task);
     }
 
+    // PATCH: api/tasks/1/status
+    [HttpPatch("{id:int}/status")]
+    [ProducesResponseType(typeof(TaskResponseDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<TaskResponseDto>> UpdateStatus(
+    [FromRoute] int id,
+    [FromBody] UpdateTaskStatusDto dto,
+    CancellationToken cancellationToken)
+    {
+        if (!dto.Status.HasValue)
+        {
+            return BadRequest("Status is required.");
+        }
+
+        var task = await _taskService.UpdateStatusAsync(
+            id,
+            dto.Status.Value,
+            cancellationToken);
+
+        if (task is null)
+        {
+            return NotFound();
+        }
+
+        return Ok(task);
+    }
+
     // DELETE: api/tasks/1
     [HttpDelete("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
