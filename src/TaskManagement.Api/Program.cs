@@ -37,6 +37,17 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+
+    // Configure Swagger UI using the native OpenAPI document.
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint(
+            "/openapi/v1.json",
+            "Task Management API v1");
+
+        options.RoutePrefix = "swagger";
+        options.DocumentTitle = "Task Management API";
+    });
 }
 
 app.UseHttpsRedirection();
